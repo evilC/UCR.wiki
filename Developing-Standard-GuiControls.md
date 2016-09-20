@@ -1,4 +1,3 @@
-# Standard GuiControls
 UCR allows the Plugin Author to add normal AHK GuiControls (eg EditBoxes, CheckBoxes etc) but have them store their contents between runs.
 It also provides a handy mechanism for getting notification when the user changes the contents of the GuiControl.  
 
