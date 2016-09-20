@@ -2,7 +2,7 @@
 IOClasses are classes that handle Input and Output (eg Keyboard, Mouse and Joystick buttons), and associated functionality.  
 Each IOClass handles functionality for a specific type of input / output. For example, the `AHK_KBM_Input` IOClass wraps AHK's `Hotkey` command (Providing Keyboard + Mouse button detection) and the `AHK_vGen_Output` IOClass wraps the vGen API which provides the functionality for driving virtual joysticks.  
   
-There are four types of IOClass - each class of IO may implement one or more of each type:  
+There are four types of IOClass - each class of IO may implement one or more of each type - for example, the `AHK_KBM` IOClass (Which handles Keyboard and Mouse IO) implements all of these IOClasses (As it supports Input, Output and Bind Mode), whereas the `vGen` IOClass only implements the Output IOClass and the GuiControl IOClass.
 ## GuiControl IOClasses
 These handle GuiControl elements for this kind of IOClass.  For example, the `AHK_vGen_Output` GuiControl IOClass handles creation of the menus that appear in the OutputAxis and OutputButton GuiControls which allow users to select a virtual joystick and one of it's axes or buttons.  
 All IOClasses will probably have a GuiControl IOClass.
