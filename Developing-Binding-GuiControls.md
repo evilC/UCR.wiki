@@ -1,4 +1,3 @@
-# Binding GuiControls
 UCR allows the plugin author to easily add custom GuiControls which allow the end-user to configure the Inputs and Outputs of a plugin.  
 
 Each GuiControl is used to allow selection of a specific kind of IO - for example an InputButton GuiControl allows the end-user to select an Input Button (Keyboard keys, Mouse buttons, Joystick buttons, Joystick Hat directions), while an OutputAxis GuiControl allows an end-user to select a Virtual Joystick and Axis.  
