@@ -1,4 +1,3 @@
-# UCR Development
 UCR is an open-source application written using AutoHotkey (Specifically [AHK_H v1](https://hotkeyit.github.io/v2/)).  
 
 Users of UCR are actively encouraged to contribute new features or bugfixes to UCR.  
