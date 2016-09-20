@@ -1,4 +1,5 @@
 +[[Home|Home]]
++    [[User Manual|User Manual]]
 +    [[Development|Development]]
     +    [[Plugins|Plugin Development]]
         +    [[Standard GuiControls|Standard GuiControls]]
