@@ -2,7 +2,7 @@
 
 UCR Architecture  
 
-UCR contains one or more Profiles, which contain one or more Plugins, which contain one or more GuiControls:  
+UCR contains one or more Profiles, which contain one or more Plugins, which contain one or more GuiControls of various types:  
 <table style="width:100%">
   <tr>
     <td align="center">
