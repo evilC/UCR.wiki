@@ -1,3 +1,3 @@
-Information on how to develop UCR and plugins
+# Development
 
-[[Plugin Development|Plugin Development]]
+This section contains information on developing UCR or Plugins for it.  
