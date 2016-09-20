@@ -1,6 +1,5 @@
 +[[Home|Home]]
 +    [[User Manual|User Manual]]
-    +    [[Overview|UCR Overview]]
     +    [[Profiles|Using Profiles]]
     +    [[Plugins|Using Plugins]]
     +    [[Binding GuiControls|Using Binding GuiControls]]
