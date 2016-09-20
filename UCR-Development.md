@@ -8,7 +8,7 @@ In order to work on the UCR source code, please follow these instructions:
 1. Download and install [AutoHotkey_L](http://AutoHotkey.com)  
 You will not actually be using this version of AHK, this is primarily just to set up the file association with `.ahk` files.  
 1. Either:  
-Download the [AHK_H v1 package](https://github.com/HotKeyIt/ahkdll-v1-release/archive/master.zip) and extract the Unicode 32-bit `AutoHotkey.exe` (From the Win32w folder) and copy it over the `AutoHotkey.exe` in `C:\Program Files\AutoHotkey`
+Download the [AHK_H v1 package](https://github.com/HotKeyIt/ahkdll-v1-release/archive/master.zip) and extract the Unicode 32-bit `AutoHotkey.exe` (From the Win32w folder) and copy it over the `AutoHotkey.exe` in `C:\Program Files\AutoHotkey`  
 OR  
 Take `UCR.exe` from the UCR distribution ZIP, rename it to `AutoHotkey.exe` and copy it over the `AutoHotkey.exe` in `C:\Program Files\AutoHotkey`
 1. Download the [AHK Studio](https://autohotkey.com/boards/viewtopic.php?t=300) editor. Other editors could potentially be used, but AHK Studio is the only one that I am aware of that will stop at breakpoints in included files, and as such is heavily recommended for UCR development.  
