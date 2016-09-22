@@ -51,6 +51,6 @@ Each plugin will contain one or more Binding GuiControls and/or Standard GuiCont
 
 ##Profiles
 *(Outlined in Green in the image above)*  
-Plugins are contained within profiles. When you change profile, the plugins in the old profile become inactive and the plugins in the new profile activate.  
+Profiles are a way to group a collection of plugins together, such that when you change profile, the plugins in the old profile become inactive and the plugins in the new profile activate.  
 You can nest profiles - ie a profile can contain a child profile.  
 Child profiles can be configured to "Inherit" from their parent profile - ie all plugins in the parent profile will be active while the child profile is active.  
