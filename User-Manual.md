@@ -6,11 +6,11 @@ UCR contains one or more Profiles, which contain one or more Plugins, which cont
   <tr>
     <td align="center">
         UCR<br/>
-        <table style="margin: 3px; border-color: red" border="4">
+        <table style="margin: 3px;"">
             <tr>
                 <td align="center">
                     Profile<br/>
-                    <table style="border: 10px solid black; margin: 3px">
+                    <table style="margin: 3px">
                         <tr>
                             <td align="center">
                                 Plugin<br/>
