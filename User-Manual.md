@@ -35,3 +35,4 @@ UCR contains one or more Profiles, which contain one or more Plugins, which cont
     </td>
   </tr>
 </table>
+![UCR Architecture](http://i.imgur.com/1eaJlcQ.png)
