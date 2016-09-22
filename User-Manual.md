@@ -2,11 +2,11 @@
 ## Architecture  
 
 UCR contains one or more Profiles, which contain one or more Plugins, which contain one or more GuiControls of various types:  
-<table style="width:100%">
+<table>
   <tr>
     <td align="center">
         UCR<br/>
-        <table style="border: 10px solid black; margin: 3px">
+        <table style="margin: 3px; border-color: red" border="4">
             <tr>
                 <td align="center">
                     Profile<br/>
