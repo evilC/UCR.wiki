@@ -6,7 +6,7 @@
     +    [[Standard GuiControls|Using Standard GuiControls]]
 +    [[Development|Development]]
     +    [[Plugins|Developing Plugins]]
-        +    [[Standard GuiControls|Developing Standard GuiControls]]
+        +    [[Standard GuiControls|Using Standard GuiControls in Plugins]]
         +    [[Binding GuiControls|Developing Binding GuiControls]]
     +    [[UCR|UCR Development]]
         +    [[IOClasses|Developing IOClasses]]
