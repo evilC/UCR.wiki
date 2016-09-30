@@ -13,5 +13,26 @@ Parameter | Purpose
 --- | ---
 ControlType | The type of the GuiControl. This should be one of the [AHK Control Names](https://autohotkey.com/docs/commands/Gui.htm#Add) eg `Edit` or `CheckBox`
 ControlName | The name that you wish the control to be known as. 
-ChangeValueCallback | A bound function callback that gets executed whenever the GuiControl's contents change. This is basically the same as a "g-label".
+ChangeValueCallback | A bound function callback that gets executed whenever the GuiControl's contents change. This is basically the same as a "g-label". A value of 0 can be used if you do not wish to be notified on GuiControl change.  
 Options | This is the same as the standard AHK option strings used to configure GuiControls and is generally used to configure positioning and size.  **Do Not** pass a `hwnd` option or any g-labels or v-labels
+
+##GuiControl callbacks
+The ChangeValueCallback parameter allows you to define a function which will be called whenever the GuiControl's content changes.  
+You must pass a [BoundFunc Object](https://autohotkey.com/docs/objects/Functor.htm#BoundFunc).  
+When triggered, the function will be passed the new value for the GuiControl as the last parameter.  
+Any parameters that you bind (beyond *this*) will be passed to the function.  
+
+eg if you pass `this.MyEditChanged.Bind(this)`, then your function would look like this:  
+```
+MyEditChanged(value){
+```
+value would hold the new value of the GuiControl.  
+
+However, if you pass `this.MyEditChanged.Bind(this, "MyEdit")`, then your function would look like this:  
+```
+MyEditChanged(name, value){
+```
+name would hold "MyEdit".  
+value would hold the new value of the GuiControl.  
+This technique can be used to route the callback for multiple controls to one function - the first parameter tells you which control changed.  
+
