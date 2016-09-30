@@ -36,7 +36,11 @@ name would hold "MyEdit".
 value would hold the new value of the GuiControl.  
 This technique can be used to route the callback for multiple controls to one function - the first parameter tells you which control changed.  
 
-##Manipulating a GuiControl
-When created, the GuiControl class will be added to the `GuiControls` object and be accessible via `this.GuiControls.<ControlName>` eg `this.GuiControls.MyEdit`  
+##GuiControl Methods
+When created, the GuiControl class will be added to the `GuiControls` object and be accessible via `this.GuiControls.<ControlName>` eg `this.GuiControls.MyEdit` 
+
+###Get() 
 To get the value of a GuiControl, use the `.Get()` method, eg `this.GuiControls.MyEdit.Get()`  
+
+###Set()
 To set the value of a GuiControl, use the `.Set()` method, eg `this.GuiControls.MyEdit.Set("New Value")`  
