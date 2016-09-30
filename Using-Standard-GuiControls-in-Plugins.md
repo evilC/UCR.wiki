@@ -4,7 +4,7 @@ It also provides a handy mechanism for getting notification when the user change
 These GuiControls are generally used to allow the end-user to tweak various aspects of the plugin - eg an EditBox might be used to allow the user to type in a number which dictates how quickly a rapid-fire plugin sends output when the input is held.  
 
 ##Adding a Standard GuiControl
-
+Place a line like the following in your plugin's `Init()` method.  
 `this.AddControl(ControlType, ControlName, ChangeValueCallback, Options)`  
 
 eg `this.AddControl("Edit", "MyEdit", this.MyEditChanged.Bind(this), "xm w300")`  
