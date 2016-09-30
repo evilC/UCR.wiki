@@ -1,9 +1,9 @@
 UCR plugins are simply AHK scripts that reside in the `Plugins` folder. A new plugin can easily be created by either starting from scratch or duplicating an existing plugin and altering it as desired.  
 
+There are two types of Plugin - "Core" plugins ship as part of UCR and cover most basic functionality (eg Remapping one IO type to another) and "User" plugins are third-party plugins created by end-users.
+
 `Plugins\Core` contains plugins that ship with UCR. Unless you are trying to improve one of these core plugins, then you should not edit files in here, but they make great templates to use as a basis for your plugin.  
 `Plugins\User` is for your custom plugins. When writing a new plugin, place the file in this folder.  
-
-There are two types of Plugin - "Core" plugins ship as part of UCR and cover most basic functionality (eg Remapping one IO type to another) and "User" plugins are third-party plugins created by end-users.
 
 A plugin is simply an AutoHotkey script that lives in one of the Plugin folders.  
 
