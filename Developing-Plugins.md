@@ -11,13 +11,22 @@ Plugin classes must follow a specific template. For example, to create a plugin 
 
 ```
 class MyPlugin extends _UCR.Classes.Plugin {
-
+	Type := "My Plugin"
+	Description := "Does something useful"
 }
 ```
 
 > Important note.  
 > **Do Not** use a standard `__New()` Constructor in your class.  
 
+##Mandatory class properties
+Your class must implement the following properties:  
+###Type
+The name of the type of the plugin, eg `"Remapper (Button To Axis)"`
+
+###Description
+A description for what your plugin does.  
+eg `"Remaps up to four button inputs (eg WSAD, a stick POV hat) to two virtual joystick axes"`
 
 ##Mandatory class methods
 All plugins must implement the following methods:  
