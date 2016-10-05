@@ -114,3 +114,8 @@ SetTimer, % fn, 100
 fn := this.SomeFn.Bind(this)
 SetTimer, % fn, Off ; Does not turn off the timer, as the BoundFunc is a different one
 ```
+###AHK Modes
+As mentioned above, all plugins run in the same thread, so any AHK command that can operate in different modes - including `Send`, `MouseMove` etc apply to all plugins.  
+ie, In a plugin, you set `CoordMode, Mouse, Screen` to set mouse commands to use screen coordinates.  
+**This will affect all plugins***.  
+So if you are using a certain non-default mode, set that mode once in each function that uses one of these commands. UCR uses `SetBatchLines` to stop any function from interrupting another, so you should only need to do this once per function call, not before every command. It would probably be good etiquette to other plugin authors to set these modes back to the default at the end of the function, so that those plugins that only use the default modes do not have to do anything.
