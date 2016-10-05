@@ -40,7 +40,8 @@ The Init() method is your constructor for the class. Use it to add the GuiContro
 ###KillReferences()
 If your class contains any self-references, this class must clear those references.  
 Your plugin will still work without this method, but if you delete the plugin, it will not free the memory that it used.  
-For example, if in your `Init()` method, you had the line `this.SomeFn := this.MyFunc.Bind(this)` then your KillReferences method should contain `this.SomeFn := ""`
+For example, if in your `Init()` method, you had the line `this.SomeFn := this.MyFunc.Bind(this)` then your KillReferences method should contain `this.SomeFn := ""`  
+G-labels also count as self references, so you may want to do a `GuiControl -g` on anything you configured a g-label for.
 
 ##Optional class methods
 ###OnActive()
