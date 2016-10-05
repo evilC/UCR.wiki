@@ -18,7 +18,7 @@ Place a line like the following in your plugin's `Init()` method.
 eg
 ```
 this.AddControl("InputButton", "IB1", 0, this.InputChangedState.Bind(this), "xm w300")
-this.AddControl("OutputButton", "IB1", 0, 0, "xm w300") ; Callbacks are pretty useless for Outputs
+this.AddControl("OutputButton", "OB1", 0, 0, "xm w300") ; Callbacks are pretty useless for Outputs
 ```
 
 Parameter | Purpose
