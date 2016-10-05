@@ -110,6 +110,8 @@ eg
 fn := this.SomeFn.Bind(this)
 SetTimer, % fn, 100
 
+[...]
+
 fn := this.SomeFn.Bind(this)
 SetTimer, % fn, Off ; Does not turn off the timer, as the BoundFunc is a different one
 ```
