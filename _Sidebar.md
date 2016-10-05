@@ -3,6 +3,6 @@
 +    [[Development|Development]]
     +    [[Plugins|Developing Plugins]]
         +    [[Standard GuiControls|Using Standard GuiControls in Plugins]]
-        +    [[Binding GuiControls|Developing Binding GuiControls]]
+        +    [[Binding GuiControls|Using Binding GuiControls in Plugins]]
     +    [[UCR|UCR Development]]
         +    [[IOClasses|Developing IOClasses]]
