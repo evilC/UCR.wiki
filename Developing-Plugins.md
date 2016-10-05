@@ -49,3 +49,13 @@ This will be called whenever your plugin becomes Active (eg the user switched to
 ###OnInActive()
 This will be called whenever your plugin becomes InActive (eg the user switched from a profile containing your plugin)
 
+##Important notes about plugin writing.
+###Scope
+All plugins from all profiles exist in the same "Scope".  
+ie, it's like you took all the plugins and put them in the same AHK file.  
+Therefore, it is best if you "encapsulate" - place all functions and variables inside the plugin class.  
+Avoid global variables - if you have two copies of the same plugin, they will both use the same global variable, and furthermore if another plugin author uses the same global variable name, they will overwrite each other.  
+You should not need globals anyway, just store the variable on the class, eg `this.myvar`. That way, each plugin gets it's own variables.  
+##Static variables
+Beware static variables! Do not prefix your variables with `static` unless you understand it's implications.  
+Basically, any static variable will only exist once for all instances of the plugin. Statics are great for storing things that don't change such as look-up arrays (eg `static AxisNames := ["x", "y" ... ]` to create a way to translate axis numbers to axis names) but do not store any variables in them unless you know what you are doing.
