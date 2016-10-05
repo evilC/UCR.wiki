@@ -56,6 +56,50 @@ ie, it's like you took all the plugins and put them in the same AHK file.
 Therefore, it is best if you "encapsulate" - place all functions and variables inside the plugin class.  
 Avoid global variables - if you have two copies of the same plugin, they will both use the same global variable, and furthermore if another plugin author uses the same global variable name, they will overwrite each other.  
 You should not need globals anyway, just store the variable on the class, eg `this.myvar`. That way, each plugin gets it's own variables.  
-##Static variables
+
+###Static variables
 Beware static variables! Do not prefix your variables with `static` unless you understand it's implications.  
 Basically, any static variable will only exist once for all instances of the plugin. Statics are great for storing things that don't change such as look-up arrays (eg `static AxisNames := ["x", "y" ... ]` to create a way to translate axis numbers to axis names) but do not store any variables in them unless you know what you are doing.
+
+###Thread locking
+If you have an Input BindControl with a ChangeStateCallback, be sure to allow that function to end.  
+For example, if you were writing an auto-fire macro that spammed an OutputButton while the InputButton was held, *do not* do the following:  
+```
+Init(){
+	FireFn := this.DoFire.Bind(this)
+}
+
+InputChangedState(state){
+	while (state){	; InputButton went down
+		Loop {
+			this.GuiControls.OB1.Set(1) ; press output
+			[...]
+		}
+	}
+}
+```
+
+This would mean that your function would never end, as InputChangedState would already be running when UCR tried to call it again with the release event for the button, and so couldn't run.
+
+Use SetTimer to create a new "Pseudo-Thread" which does the work, so that InputChangedState can terminate after receiving the press event for the key, something like:
+```
+Init(){
+	FireFn := this.DoFire.Bind(this)
+}
+
+InputChangedState(state){
+	this.ButtonHeld := state	; Cache state of button, so we do not need to query GuiControl in other functions
+	if (state){
+		fn := this.FireFn ; We cannot use this.that syntax in a SetTimer command, so pull FireFn to a variable
+		SetTimer, % fn, -0 ; Launch the function immediately after the thread ends, and do only once
+	}
+}
+
+DoFire(){
+	while (this.ButtonHeld){	; While the button is held...
+		this.GuiControls.OB1.Set(1) ; press output
+		[...]
+	}
+}
+```
+
