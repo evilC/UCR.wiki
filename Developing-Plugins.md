@@ -8,8 +8,6 @@ There are two types of Plugin - "Core" plugins ship as part of UCR and cover mos
 A plugin is simply an AutoHotkey script that lives in one of the Plugin folders.  
 
 ##Creating the Class
-All of the functionality of a plugin **must** be encapsulated within a class, as in UCR, all plugins run in the same thread, and so share one global namespace.  
-
 Plugin classes must follow a specific template. For example, to create a plugin called `MyPlugin`, you must call the file `MyPlugin.ahk` and the class must be declared like so:
 
 ```
