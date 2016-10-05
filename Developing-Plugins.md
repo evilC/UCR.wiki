@@ -84,7 +84,7 @@ This would mean that your function would never end, as InputChangedState would a
 Use SetTimer to create a new "Pseudo-Thread" which does the work, so that InputChangedState can terminate after receiving the press event for the key, something like:
 ```
 Init(){
-	FireFn := this.DoFire.Bind(this)
+	this.FireFn := this.DoFire.Bind(this)
 }
 
 InputChangedState(state){
