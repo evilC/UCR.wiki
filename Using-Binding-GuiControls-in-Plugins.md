@@ -32,6 +32,18 @@ ChangeStateCallback | A bound function callback that gets executed whenever the 
 The function will be passed the new state of the control in a similar way to Standard GuiControls.  
 For button types - 1 for press, 0 for release.  
 For axis types - the new value for the axis, in the range 0...100.  
+eg
+```
+Init(){
+	this.AddControl("InputButton", "IB1", 0, this.InputChangedState.Bind(this), "xm w300")
+	this.AddControl("OutputButton", "OB1", 0, 0, "xm w300") ; Callbacks are pretty useless for Outputs
+}
+
+; Input IB1 changed state
+InputChangedState(state){
+	this.GuiControls.OB1.SetState(state)	; Map the input to the output
+}
+```
 Obviously, this only really serves any use for Input types, not Output types.
 
 ##BindControl Methods
