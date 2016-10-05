@@ -32,7 +32,7 @@ ChangeStateCallback | A bound function callback that gets executed whenever the 
 The function will be passed the new state of the control in a similar way to Standard GuiControls.  
 For button types - 1 for press, 0 for release.  
 For axis types - the new value for the axis, in the range 0...100.  
-eg
+eg (This would be all you would need to do to implement a ButtonToButton plugin)
 ```
 Init(){
 	this.AddControl("InputButton", "IB1", 0, this.InputChangedState.Bind(this), "xm w300")
