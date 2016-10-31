@@ -6,11 +6,6 @@ When defining a IOControl in a plugin, the plugin author can specify callbacks w
 
 Output IOControls also have methods that can be called which send the output that the end-user bound to them.  
 
-UCR allows the Plugin Author to add normal AHK GuiControls (eg EditBoxes, CheckBoxes etc) but have them store their contents between runs.
-It also provides a handy mechanism for getting notification when the user changes the contents of the GuiControl.  
-
-These GuiControls are generally used to allow the end-user to tweak various aspects of the plugin - eg an EditBox might be used to allow the user to type in a number which dictates how quickly a rapid-fire plugin sends output when the input is held.  
-
 ##Adding an Input IOControl
 Place a line like the following in your plugin's `Init()` method.  
 `this.AddControl(ControlType, ControlName, ChangeValueCallback, ChangeStateCallback, Options)`  
