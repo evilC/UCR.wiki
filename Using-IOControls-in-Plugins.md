@@ -1,31 +1,39 @@
-UCR allows the plugin author to easily add custom GuiControls which allow the end-user to configure the Inputs and Outputs of a plugin.  
+UCR allows the plugin author to easily add custom GuiControls which allow the end-user to configure the Inputs and Outputs of a plugin. These are known as IOControls.  
 
-Each GuiControl is used to allow selection of a specific kind of IO - for example an InputButton GuiControl allows the end-user to select an Input Button (Keyboard keys, Mouse buttons, Joystick buttons, Joystick Hat directions), while an OutputAxis GuiControl allows an end-user to select a Virtual Joystick and Axis.  
+Each IOControl is used to allow selection of a specific kind of IO - for example an InputButton IOControl allows the end-user to select an Input Button (Keyboard keys, Mouse buttons, Joystick buttons, Joystick Hat directions), while an OutputAxis IOControl allows an end-user to select a Virtual Joystick and Axis.  
 
-When defining a Binding GuiControl in a plugin, the plugin author can specify callbacks which get called when the end-user changed the binding or (For Input GuiControls) the Input changed state due to end-user interaction.  
+When defining a IOControl in a plugin, the plugin author can specify callbacks which get called when the end-user changed the binding or (For Input IOControls) the Input changed state due to end-user interaction.  
 
-Output GuiControls also have methods that can be called which send the output that the end-user bound to them.  
+Output IOControls also have methods that can be called which send the output that the end-user bound to them.  
 
 UCR allows the Plugin Author to add normal AHK GuiControls (eg EditBoxes, CheckBoxes etc) but have them store their contents between runs.
 It also provides a handy mechanism for getting notification when the user changes the contents of the GuiControl.  
 
 These GuiControls are generally used to allow the end-user to tweak various aspects of the plugin - eg an EditBox might be used to allow the user to type in a number which dictates how quickly a rapid-fire plugin sends output when the input is held.  
 
-##Adding a Binding GuiControl
+##Adding an Input IOControl
 Place a line like the following in your plugin's `Init()` method.  
 `this.AddControl(ControlType, ControlName, ChangeValueCallback, ChangeStateCallback, Options)`  
 
 eg
 ```
 this.AddControl("InputButton", "IB1", 0, this.InputChangedState.Bind(this), "xm w300")
-this.AddControl("OutputButton", "OB1", 0, 0, "xm w300") ; Callbacks are pretty useless for Outputs
+```
+
+##Adding an Output IOControl
+Place a line like the following in your plugin's `Init()` method.  
+`this.AddControl(ControlType, ControlName, ChangeValueCallback, Options)`  
+
+eg
+```
+this.AddControl("OutputButton", "OB1", 0, "xm w300") ; Callbacks are pretty useless for Outputs
 ```
 
 Parameter | Purpose
 --- | ---
-ControlType | The type of the Binding Control. This should be one of the supported BindControl types - InputButton, OutputButton, InputAxis, OutputAxis, InputDelta
+ControlType | The type of the IOControl. This should be one of the supported IOControl types - InputButton, OutputButton, InputAxis, OutputAxis, InputDelta
 ControlName | The name that you wish the control to be known as. 
-ChangeValueCallback | A bound function callback that gets executed whenever the GuiControl's contents change. This is identical in function to the ChangeValueCallback parameter for standard GuiControls. It is probably unlikely that you would need this callback for BindControls, so you can just pass 0 to disable it.
+ChangeValueCallback | A bound function callback that gets executed whenever the GuiControl's contents change. This is identical in function to the ChangeValueCallback parameter for standard GuiControls. It is probably unlikely that you would need this callback for IOControls, so you can just pass 0 to disable it.
 ChangeStateCallback | A bound function callback that gets executed whenever the user changes the state of the input bound to the control.
 
 ##BindControl ChangeStateCallback callbacks
