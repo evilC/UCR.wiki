@@ -21,7 +21,7 @@ UCR contains one or more Profiles, which contain one or more Plugins, which cont
                                     </tr>
                                     <tr>
                                         <td align="center">
-                                            Binding GuiControl<br />
+                                            IOControl<br />
                                         </td>
                                     </tr>
                                 </table>
@@ -40,14 +40,14 @@ UCR contains one or more Profiles, which contain one or more Plugins, which cont
 *(Outlined in Cyan in the image above)*  
 These are normal GuiControls which are generally used to configure settings - eg an EditBox type control to specify a percentage value for sensitivity of a stick axis remapping.  
 
-##Binding GuiControls
+##IOControls
 *(Outlined in Cyan in the image above)*  
 These are custom GuiControls that are used to configure inputs and outputs (eg Key bindings).  
 
 ##Plugins
 *(Outlined in Blue in the image above)*  
 These are the meat of UCR. Each plugin performs a small task, such as remapping one key to another. 
-Each plugin will contain one or more Binding GuiControls and/or Standard GuiControls that are used to configure it's functionality.
+Each plugin will contain one or more IOControls and/or Standard GuiControls that are used to configure it's functionality.
 
 ##Profiles
 *(Outlined in Green in the image above)*  
