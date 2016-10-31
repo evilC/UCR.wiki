@@ -52,7 +52,7 @@ InputChangedState(state){
 When created, the IOControl class will be added to the `IOControls` object and be accessible via `this.IOControls.<ControlName>` eg `this.IOControls.IB1` 
 
 ###Get() 
-To get the state of an Input IOControl, use the `.Get()` method, eg `this.GuiControls.IB1.Get()`  
+To get the state of an Input IOControl, use the `.Get()` method, eg `this.IOControls.IB1.Get()`  
 
 ###Set()
-To set the state of an Output IOControl, use the `.Set()` method, eg `this.GuiControls.OB1.Set(1)`  
+To set the state of an Output IOControl, use the `.Set()` method, eg `this.IOControls.OB1.Set(1)`  
