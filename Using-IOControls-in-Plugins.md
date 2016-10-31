@@ -21,7 +21,7 @@ Place a line like the following in your plugin's `Init()` method.
 
 eg
 ```
-this.AddControl("OutputButton", "OB1", 0, "xm w300") ; Callbacks are pretty useless for Outputs
+this.AddControl("OutputButton", "OB1", 0, "xm w300")
 ```
 
 Parameter | Purpose
@@ -31,7 +31,7 @@ ControlName | The name that you wish the control to be known as.
 ChangeValueCallback | A bound function callback that gets executed whenever the GuiControl's contents change. This is identical in function to the ChangeValueCallback parameter for standard GuiControls. It is probably unlikely that you would need this callback for IOControls, so you can just pass 0 to disable it.
 ChangeStateCallback | A bound function callback that gets executed whenever the user changes the state of the input bound to the control.
 
-##BindControl ChangeStateCallback callbacks
+##Input IOControl ChangeStateCallback callbacks
 The function will be passed the new state of the control in a similar way to Standard GuiControls.  
 For button types - 1 for press, 0 for release.  
 For axis types - the new value for the axis, in the range 0...100.  
@@ -39,21 +39,20 @@ eg (This would be all you would need to do to implement a ButtonToButton plugin)
 ```
 Init(){
 	this.AddControl("InputButton", "IB1", 0, this.InputChangedState.Bind(this), "xm w300")
-	this.AddControl("OutputButton", "OB1", 0, 0, "xm w300") ; Callbacks are pretty useless for Outputs
+	this.AddControl("OutputButton", "OB1", 0, "xm w300") ; Callbacks are pretty useless for Outputs
 }
 
 ; Input IB1 changed state
 InputChangedState(state){
-	this.GuiControls.OB1.SetState(state)	; Map the input to the output
+	this.IOControls.OB1.SetState(state)	; Map the input to the output
 }
 ```
-Obviously, this only really serves any use for Input types, not Output types.
 
-##BindControl Methods
-When created, the BindControl class will be added to the `GuiControls` object and be accessible via `this.GuiControls.<ControlName>` eg `this.GuiControls.IB1` 
+##IOControl Methods
+When created, the IOControl class will be added to the `IOControls` object and be accessible via `this.IOControls.<ControlName>` eg `this.IOControls.IB1` 
 
 ###Get() 
-To get the state of an input, use the `.Get()` method, eg `this.GuiControls.IB1.Get()`  
+To get the state of an Input IOControl, use the `.Get()` method, eg `this.GuiControls.IB1.Get()`  
 
 ###Set()
-To set the state of an Output GuiControl, use the `.Set()` method, eg `this.GuiControls.OB1.Set(1)`  
+To set the state of an Output IOControl, use the `.Set()` method, eg `this.GuiControls.OB1.Set(1)`  
