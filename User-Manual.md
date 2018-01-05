@@ -1,6 +1,6 @@
-#Overview
+# Overview
 ## Architecture  
-UCR contains one or more Profiles, which contain one or more Plugins, which contain one or more GuiControls of various types:  
+UCR contains one or more Profiles, which contain one or more Plugins, which contain one or more GuiControls of various types:
 <table>
   <tr>
     <td align="center">
@@ -34,22 +34,23 @@ UCR contains one or more Profiles, which contain one or more Plugins, which cont
     </td>
   </tr>
 </table>
+
 ![UCR Architecture](http://i.imgur.com/1eaJlcQ.png)
 
-##Standard GuiControls
+## Standard GuiControls
 *(Outlined in Cyan in the image above)*  
 These are normal GuiControls which are generally used to configure settings - eg an EditBox type control to specify a percentage value for sensitivity of a stick axis remapping.  
 
-##IOControls
+## IOControls
 *(Outlined in Cyan in the image above)*  
 These are custom GuiControls that are used to configure inputs and outputs (eg Key bindings).  
 
-##Plugins
+## Plugins
 *(Outlined in Blue in the image above)*  
 These are the meat of UCR. Each plugin performs a small task, such as remapping one key to another. 
 Each plugin will contain one or more IOControls and/or Standard GuiControls that are used to configure it's functionality.
 
-##Profiles
+## Profiles
 *(Outlined in Green in the image above)*  
 Profiles are a way to group a collection of plugins together, such that when you change profile, the plugins in the old profile become inactive and the plugins in the new profile activate.  
 In the image above, *Profile2* is a child of *Profile1*.  
